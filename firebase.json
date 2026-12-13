@@ -6,6 +6,28 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/spettle",
+        "destination": "/apps",
+        "type": 301
+      },
+      {
+        "source": "/spettle.html",
+        "destination": "/apps",
+        "type": 301
+      },
+      {
+        "source": "/metricsmuncher",
+        "destination": "/apps",
+        "type": 301
+      },
+      {
+        "source": "/metricsmuncher.html",
+        "destination": "/apps",
+        "type": 301
+      }
     ]
   }
 }

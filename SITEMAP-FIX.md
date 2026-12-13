@@ -47,12 +47,11 @@ Added `<link rel="sitemap">` to index.html head section for better discovery
 ✅ Cholesterol Heart Tracker: `/hearttracker.html`
 ✅ Fastest Train: `/fastesttrain.html`
 ✅ Gelato Wizard: `/gelatowizard.html`
-✅ Spettle: `/spettle.html`
 ✅ Tic Tac More: `/tictacmore.html`
 ✅ Fires & Ladders: `/firesandladders.html`
 ✅ Privacy Policy: `/privacy/index.html`
 
-**Total:** 10 pages
+**Total:** 9 pages
 
 ## How to Verify Fix
 

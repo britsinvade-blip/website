@@ -18,7 +18,7 @@ Each app page has 2 tracked buttons:
 - ✅ **Fastest Train** (2 buttons)
 - ✅ **Cholesterol Heart Tracker** (2 buttons)
 - ✅ **Gelato Wizard** (2 buttons)
-- ✅ **Spettle** (2 buttons)
+- ✅ **Lingotino** (2 buttons)
 - ✅ **Tic Tac More** (2 buttons)
 - ✅ **Fires & Ladders** (2 buttons)
 

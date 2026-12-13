@@ -1,79 +1,162 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <!-- Homepage -->
   <url>
     <loc>https://www.tayloriellos.co.uk/</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-
-  <!-- About Page -->
-  <url>
-    <loc>https://www.tayloriellos.co.uk/about.html</loc>
-    <lastmod>2026-07-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 
   <!-- Apps Page -->
   <url>
     <loc>https://www.tayloriellos.co.uk/apps.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- About Page -->
+  <url>
+    <loc>https://www.tayloriellos.co.uk/about.html</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
 
   <!-- Cholesterol Heart Tracker: hearttracker.html is a summary whose canonical is https://www.hearttracker.app/,
        so it isn't listed here. Heart Tracker's pages are listed on www.hearttracker.app -->
 
-  <!-- Spettle Product Page -->
-  <url>
-    <loc>https://www.tayloriellos.co.uk/spettle.html</loc>
-    <lastmod>2026-07-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Fires & Ladders Product Page -->
-  <url>
-    <loc>https://www.tayloriellos.co.uk/firesandladders.html</loc>
-    <lastmod>2026-07-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Tic Tac More Product Page -->
-  <url>
-    <loc>https://www.tayloriellos.co.uk/tictacmore.html</loc>
-    <lastmod>2026-07-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
   <!-- Fastest Train Product Page -->
   <url>
     <loc>https://www.tayloriellos.co.uk/fastesttrain.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/fastesttrain-icon.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/fastesttrain-screen-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/fastesttrain-screen-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/fastesttrain-screen-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/fastesttrain-screen-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/fastesttrain-screen-05.webp</image:loc>
+    </image:image>
   </url>
 
   <!-- Gelato Wizard Product Page -->
   <url>
     <loc>https://www.tayloriellos.co.uk/gelatowizard.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-icon.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-06.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-07.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-08.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-09.webp</image:loc>
+    </image:image>
   </url>
 
-  <!-- Metrics Muncher Product Page -->
+  <!-- Fires & Ladders Product Page -->
   <url>
-    <loc>https://www.tayloriellos.co.uk/metricsmuncher.html</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://www.tayloriellos.co.uk/firesandladders.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-icon.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-06.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-07.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-08.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-09.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-10.webp</image:loc>
+    </image:image>
+  </url>
+
+  <!-- Tic Tac More Product Page -->
+  <url>
+    <loc>https://www.tayloriellos.co.uk/tictacmore.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/tictacmore-icon.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/tictacmore-screen-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/tictacmore-screen-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/tictacmore-screen-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/tictacmore-screen-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/tictacmore-screen-05.webp</image:loc>
+    </image:image>
   </url>
 
   <!-- Lingotino: lingotino.html is a summary whose canonical is https://www.lingotino.com/,
@@ -82,7 +165,7 @@
   <!-- Privacy Policy -->
   <url>
     <loc>https://www.tayloriellos.co.uk/privacy/index.html</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
