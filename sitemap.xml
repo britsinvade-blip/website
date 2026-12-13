@@ -54,43 +54,8 @@
     </image:image>
   </url>
 
-  <!-- Gelato Wizard Product Page -->
-  <url>
-    <loc>https://www.tayloriellos.co.uk/gelatowizard.html</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-icon.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-01.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-02.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-03.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-04.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-05.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-06.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-07.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-08.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/gelatowizard-screen-09.webp</image:loc>
-    </image:image>
-  </url>
+  <!-- Gelato Wizard: gelatowizard.html is a summary whose canonical is https://www.gelatowizard.com/,
+       so it isn't listed here. Gelato Wizard's pages are listed on www.gelatowizard.com -->
 
   <!-- Fires & Ladders Product Page -->
   <url>
