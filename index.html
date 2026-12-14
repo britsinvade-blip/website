@@ -198,6 +198,24 @@
                   "priceCurrency": "GBP"
                 }
               }
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "item": {
+                "@type": "MobileApplication",
+                "name": "Snapzels",
+                "url": "https://www.tayloriellos.co.uk/snapzels.html",
+                "image": "https://www.tayloriellos.co.uk/images/snapzels-icon.webp",
+                "description": "A free magnetic merge puzzle for one thumb: pull matches together, chain cascades and burst Prisms. Daily boards, endless levels, no timers.",
+                "applicationCategory": "GameApplication",
+                "operatingSystem": "iOS",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "0.00",
+                  "priceCurrency": "GBP"
+                }
+              }
             }
           ]
         }
@@ -231,6 +249,7 @@
             <a class="nav-btn" href="gelatowizard.html" title="Gelato Wizard – gelatowizard.com">Gelato Wizard</a>
             <a class="nav-btn" href="tictacmore.html" title="Tic Tac More – tic-tac-toe game">Tic Tac More</a>
             <a class="nav-btn" href="firesandladders.html" title="Fires &amp; Ladders – snakes and ladders board game">Fires &amp; Ladders</a>
+            <a class="nav-btn" href="snapzels.html" title="Snapzels – magnetic merge puzzle game">Snapzels</a>
             <a class="nav-btn" href="lingotino.html" title="Lingotino – learn Italian at lingotino.com">Lingotino</a>
         </nav>
 
@@ -318,11 +337,13 @@
             },
             games: {
                 title: "Kill time,<br>save sanity.",
-                desc: "Beautifully simple games for the 5-minute gap in your day: tic-tac-toe on bigger boards, and snakes and ladders set on fire.",
+                desc: "Beautifully simple games for the 5-minute gap in your day: a magnetic merge puzzle for one thumb, tic-tac-toe on bigger boards, and snakes and ladders set on fire.",
                 btnText: "Tic Tac More",
                 link: "tictacmore.html",
                 btnText2: "Fires & Ladders",
                 link2: "firesandladders.html",
+                btnText3: "Snapzels",
+                link3: "snapzels.html",
                 img: "images/firesandladders-icon.webp",
                 altText: "Fires & Ladders board game app icon"
             }
@@ -359,6 +380,9 @@
                 /* If the mode has a 2nd button, render it alongside the first */
                 if (appData[mode].btnText2) {
                     buttonsHTML += `<a href="${appData[mode].link2}" class="btn-secondary">${appData[mode].btnText2}</a>`;
+                }
+                if (appData[mode].btnText3) {
+                    buttonsHTML += `<a href="${appData[mode].link3}" class="btn-secondary">${appData[mode].btnText3}</a>`;
                 }
                 
                 ctaArea.innerHTML = buttonsHTML;

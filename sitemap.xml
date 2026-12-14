@@ -53,6 +53,35 @@
   </url>
 
 
+  <!-- Snapzels Product Page -->
+  <url>
+    <loc>https://www.tayloriellos.co.uk/snapzels.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/snapzels-icon.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/snapzels-screen-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/snapzels-screen-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/snapzels-screen-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/snapzels-screen-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/snapzels-screen-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.tayloriellos.co.uk/images/snapzels-screen-06.webp</image:loc>
+    </image:image>
+  </url>
+
   <!-- Fires & Ladders Product Page -->
   <url>
     <loc>https://www.tayloriellos.co.uk/firesandladders.html</loc>
@@ -219,7 +248,7 @@
   <!-- Privacy Policy -->
   <url>
     <loc>https://www.tayloriellos.co.uk/privacy/index.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
