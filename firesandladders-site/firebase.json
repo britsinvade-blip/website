@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "firesandladders-tayloriellos",
+    "public": "public",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": [
+      "**/.*"
+    ]
+  }
+}

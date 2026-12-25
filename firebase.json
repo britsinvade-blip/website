@@ -4,6 +4,7 @@
     "cleanUrls": true,
     "ignore": [
       "firebase.json",
+      "firesandladders-site/**",
       "**/.*",
       "**/node_modules/**"
     ],

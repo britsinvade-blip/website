@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://firesandladders.tayloriellos.co.uk/sitemap.xml
