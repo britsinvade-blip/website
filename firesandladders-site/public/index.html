@@ -17,13 +17,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/images/icon.png">
 <link rel="stylesheet" href="/styles.css">
-<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="60c031cb-9c03-40f1-9044-ea4e0c00dae6" data-blockingmode="auto"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-S1FFNJK5J7"></script>
-<script>
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());gtag('config','G-S1FFNJK5J7');
-function track(where){gtag('event','app_store_click',{app_name:'Fires & Ladders',location:where});}
-</script>
+<script src="/consent.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Fires and Ladders: Board Game", "alternateName": "Fires & Ladders", "url": "https://firesandladders.tayloriellos.co.uk/", "image": "https://firesandladders.tayloriellos.co.uk/images/icon.png", "screenshot": ["https://firesandladders.tayloriellos.co.uk/images/01_board.webp", "https://firesandladders.tayloriellos.co.uk/images/02_ladder.webp", "https://firesandladders.tayloriellos.co.uk/images/03_fire.webp", "https://firesandladders.tayloriellos.co.uk/images/04_turn.webp", "https://firesandladders.tayloriellos.co.uk/images/05_chance.webp", "https://firesandladders.tayloriellos.co.uk/images/06_wheel.webp", "https://firesandladders.tayloriellos.co.uk/images/07_station.webp", "https://firesandladders.tayloriellos.co.uk/images/08_winner.webp"], "operatingSystem": "iOS 26.0 or later, iPadOS 26.0 or later", "applicationCategory": "GameApplication", "softwareVersion": "2.0.2", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "downloadUrl": "https://apps.apple.com/app/fires-and-ladders/id6755175089", "publisher": {"@type": "Organization", "name": "Tayloriellos", "url": "https://www.tayloriellos.co.uk/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Fires and Ladders free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to download and play, with no in-app purchases and no subscriptions. Ads support the game."}}, {"@type": "Question", "name": "How many people can play?", "acceptedAnswer": {"@type": "Answer", "text": "Two to six on one iPhone or iPad, passing it round. You can also play against the computer, or mix people and computer players."}}, {"@type": "Question", "name": "Does it need Wi-Fi?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can play in the car, on a flight or in a waiting room."}}, {"@type": "Question", "name": "Is it like snakes and ladders?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is the same classic race to square 100, with fires instead of snakes and a fire-station theme."}}, {"@type": "Question", "name": "What age is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Anyone who can count to six, and it is fun for grown-ups too."}}, {"@type": "Question", "name": "Is it on Android?", "acceptedAnswer": {"@type": "Answer", "text": "The Android version is in testing and is not on Google Play yet."}}, {"@type": "Question", "name": "Which iPhones and iPads does it work on?", "acceptedAnswer": {"@type": "Answer", "text": "It needs iOS or iPadOS 26.0 or later."}}]}</script>
 </head>
@@ -54,8 +48,12 @@ function track(where){gtag('event','app_store_click',{app_name:'Fires & Ladders'
 <section class="end"><h2>Race your family to the EXIT</h2><p><a class="btn" href="https://apps.apple.com/app/fires-and-ladders/id6755175089" onclick="track('footer')">Download free on the App Store</a></p></section>
 </main>
 <footer>
-<p>Made in Tring by <a href="https://www.tayloriellos.co.uk/">Tayloriellos</a>. <a href="https://www.tayloriellos.co.uk/privacy#fires-and-ladders">Privacy</a> · <a href="mailto:hello@tayloriellos.co.uk">Contact</a></p>
+<p>Made in Tring by <a href="https://www.tayloriellos.co.uk/">Tayloriellos</a>. <a href="https://www.tayloriellos.co.uk/privacy#fires-and-ladders">Privacy</a> · <a href="mailto:hello@tayloriellos.co.uk">Contact</a> · <button class="link" id="consent-open" type="button">Cookie choices</button></p>
 <p class="small">Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
 </footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie choices" hidden>
+<p>Can we use Google Analytics cookies to count visits and App Store clicks? The site works the same either way.</p>
+<button id="consent-yes" type="button">Accept</button><button id="consent-no" type="button">Decline</button>
+</div>
 </body>
 </html>

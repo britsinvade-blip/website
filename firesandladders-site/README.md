@@ -11,5 +11,5 @@ Separate Firebase Hosting site in the same project as the main website. Plain st
 4. Add the DNS record Firebase shows at the domain's DNS provider (Host: `firesandladders`).
 5. When https://firesandladders.tayloriellos.co.uk loads:
    - in the root `firebase.json`, 301 `/firesandladders` and `/firesandladders.html` to the new site, and update the root sitemap and links;
-   - check the Cookiebot banner appears (add the subdomain in Cookiebot if not);
+   - cookie consent is handled by `public/consent.js` (the free Cookiebot plan covers only the main domain);
    - submit the sitemap in Google Search Console.
