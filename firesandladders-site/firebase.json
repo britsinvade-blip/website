@@ -4,6 +4,13 @@
     "public": "public",
     "cleanUrls": true,
     "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/get",
+        "destination": "https://apps.apple.com/app/id6755175089?pt=308593&ct=printables&mt=8",
+        "type": 302
+      }
+    ],
     "ignore": [
       "**/.*"
     ]

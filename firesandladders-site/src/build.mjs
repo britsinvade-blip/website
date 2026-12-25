@@ -1,14 +1,14 @@
 // Builds every page in ../public. Run: node firesandladders-site/src/build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { SITE, STORE, VERSION, UPDATED, boards, pieces, modes, packs, ranks, medals, dice, celebrations, odds, faqs } from './data.mjs';
+import { SITE, STORE, storeLink, VERSION, UPDATED, boards, pieces, modes, packs, ranks, medals, dice, celebrations, odds, faqs } from './data.mjs';
 
 const OUT = new URL('../public/', import.meta.url);
 // A new address whenever a file changes, so browsers never mix an old stylesheet with a new page
 const asset = f => `/${f}?v=${createHash('sha256').update(readFileSync(new URL(f, OUT))).digest('hex').slice(0, 8)}`;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
-const cta = (where, text = 'Get it free on the App Store', cls = '') => `<a class="btn ${cls}" href="${STORE}" onclick="track('${where}')">${text}</a>`;
+const cta = (where, text = 'Get it free on the App Store', cls = '') => `<a class="btn ${cls}" href="${esc(storeLink(where))}" onclick="track('${where}')">${text}</a>`;
 const scene = (n, alt = '', eager = false) => `<picture><source media="(max-width:760px)" srcset="/images/scenes/${n}-tall.webp"><img src="/images/scenes/${n}-1920.webp" srcset="/images/scenes/${n}-960.webp 960w, /images/scenes/${n}-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}></picture>`;
 const clip = (n, label) => `<div class="phone"><video data-loop muted loop playsinline preload="none" poster="/video/${n}.webp" aria-label="${label}" width="480" height="1044"><source src="/video/${n}.mp4" type="video/mp4"></video></div>`;
 const allFaqs = Object.values(faqs).flat();
@@ -31,7 +31,7 @@ const GAME = {
 const faqLd = list => ({ '@type': 'FAQPage', mainEntity: list.map(([a, b]) => ({ '@type': 'Question', name: a, acceptedAnswer: { '@type': 'Answer', text: plain(b) } })) });
 
 /* ---------- Shell ---------- */
-const NAV = [['/how-to-play', 'How to play'], ['/game-modes', 'Game modes'], ['/chance-cards', 'Chance cards'], ['/fire-station', 'Fire station'], ['/parents', 'Parents'], ['/faq', 'FAQ']];
+const NAV = [['/play', 'Play online'], ['/how-to-play', 'How to play'], ['/game-modes', 'Game modes'], ['/fire-station', 'Fire station'], ['/printables', 'Printables'], ['/parents', 'Parents'], ['/faq', 'FAQ']];
 const pages = [];
 function page({ path, title, desc, body, ld = [], js = '', crumb, share = 'share.jpg', noindex }) {
   const url = SITE + path, links = NAV.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('');
@@ -49,7 +49,7 @@ function page({ path, title, desc, body, ld = [], js = '', crumb, share = 'share
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">
 <meta name="robots" content="max-image-preview:large, max-video-preview:-1, max-snippet:-1">
-<meta name="apple-itunes-app" content="app-id=6755175089">
+<meta name="apple-itunes-app" content="app-id=6755175089, affiliate-data=pt=308593&amp;ct=web_banner">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fires and Ladders">
 <meta property="og:locale" content="en_GB">
@@ -75,7 +75,7 @@ ${noindex ? '' : `<script type="application/ld+json">${JSON.stringify({ '@contex
 ${body}
 </main>
 <footer><div class="wrap">
-<nav aria-label="Footer"><a href="/">Home</a>${links}<a href="/snakes-and-ladders">Snakes and ladders guide</a><a href="/press">Press</a></nav>
+<nav aria-label="Footer"><a href="/">Home</a>${links}<a href="/chance-cards">Chance cards</a><a href="/android">Android testers</a><a href="/snakes-and-ladders">Snakes and ladders guide</a><a href="/press">Press</a></nav>
 <p>Made in Tring by <a href="https://www.tayloriellos.co.uk/">Tayloriellos</a>. <a href="https://www.tayloriellos.co.uk/privacy#fires-and-ladders">Privacy</a> · <a href="mailto:hello@tayloriellos.co.uk">Contact</a> · <button class="link" id="consent-open" type="button">Cookie choices</button></p>
 <p class="fine">Apple, iPhone, iPad, Game Center and App Store are trademarks of Apple Inc.</p>
 </div></footer>
@@ -111,6 +111,19 @@ const pick = [['dalmatian', 'Dalmatian'], ['woman_2', 'Firefighter'], ['man_0', 
 const pips = { 1: ['2/2'], 2: ['1/1', '3/3'], 3: ['1/1', '2/2', '3/3'], 4: ['1/1', '1/3', '3/1', '3/3'], 5: ['1/1', '1/3', '2/2', '3/1', '3/3'], 6: ['1/1', '1/3', '2/1', '2/3', '3/1', '3/3'] };
 const cube = Object.entries(pips).map(([n, a]) => `<i class="f${n}">${a.map(p => `<b style="grid-area:${p}"></b>`).join('')}</i>`).join('');
 
+const webGame = full => `<div class="demo${full ? ' full' : ''}">
+<div class="frame"><svg id="board"${full ? ' data-full' : ''} viewBox="0 0 1000 ${full ? 1000 : 500}" role="img" aria-label="A board with squares ${full ? '1 to 100, six ladders, five fires and ten chance squares' : '51 to 100, three ladders, three fires and five chance squares'}"></svg>
+<div class="confetti" id="confetti" aria-hidden="true"></div><div class="pop" id="pop" aria-hidden="true" hidden></div>
+<div class="over" id="over" hidden><h3 id="over-t"></h3><p id="over-p"></p>${cta(full ? 'play_page' : 'web_game', 'Get the full game free')}<button class="share" id="dare" type="button">Challenge a friend</button></div></div>
+<div class="side">
+${full ? `<fieldset class="pick"><legend>Who’s playing?</legend><div class="players"><label><input type="radio" name="players" value="1" checked><span>Me against Robo</span></label><label><input type="radio" name="players" value="2"><span>2 players</span></label></div></fieldset>
+` : ''}<fieldset class="pick"><legend>Pick your piece</legend><div>${pick.map(([v, t], i) => `<label><input type="radio" name="piece" value="${v}"${i ? '' : ' checked'}><span><img src="/images/pieces/${v}.webp" alt="${t}" width="36" height="46"></span></label>`).join('')}</div></fieldset>
+<div class="scene3" aria-hidden="true"><div class="cube">${cube}</div></div>
+<p class="say" id="say" role="status">The web game needs JavaScript. The full game is free on the App Store.</p>
+<button class="btn" id="roll" type="button">Roll the dice</button>
+<p class="fine">${full ? 'The app has up to 6 players, 27 chance cards, 7 boards and a new layout every game.' : 'The app has the full 100 squares, up to 6 players and a new board every game. <a href="/play">Play all 100 squares here</a>'}</p>
+</div></div>`;
+
 page({
   path: '/', title: 'Fires and Ladders: Free Snakes and Ladders Game for iPhone, iPad',
   desc: 'Climb the ladders, dodge the fires and be first out! A free firefighter snakes and ladders game for 2 to 6 players. Works offline, nothing to buy.',
@@ -139,17 +152,7 @@ ${clip('gameplay', 'Gameplay: the fire alarm sounds, the dice roll and a fire en
 <section class="band paper" id="play"><div class="wrap">
 <h2>Can you beat Robo to the exit?</h2>
 <p class="lead">Here’s the top half of a board. Pick your piece, roll the dice and get out first.</p>
-<div class="demo">
-<div class="frame"><svg id="board" viewBox="0 0 1000 500" role="img" aria-label="A board with squares 51 to 100, three ladders, three fires and five chance squares"></svg>
-<div class="confetti" id="confetti" aria-hidden="true"></div><div class="pop" id="pop" aria-hidden="true" hidden></div>
-<div class="over" id="over" hidden><h3 id="over-t"></h3><p id="over-p"></p>${cta('web_game', 'Get the full game free')}</div></div>
-<div class="side">
-<fieldset class="pick"><legend>Pick your piece</legend><div>${pick.map(([v, t], i) => `<label><input type="radio" name="piece" value="${v}"${i ? '' : ' checked'}><span><img src="/images/pieces/${v}.webp" alt="${t}" width="36" height="46"></span></label>`).join('')}</div></fieldset>
-<div class="scene3" aria-hidden="true"><div class="cube">${cube}</div></div>
-<p class="say" id="say" role="status">The web game needs JavaScript. The full game is free on the App Store.</p>
-<button class="btn" id="roll" type="button">Roll the dice</button>
-<p class="fine">The app has the full 100 squares, up to 6 players and a new board every game.</p>
-</div></div>
+${webGame(false)}
 </div></section>
 
 <section class="band plum night"><div class="wrap">
@@ -219,6 +222,62 @@ ${boards.map(([id], i) => `<div class="bg${i ? '' : ' on'}" data-board="${id}">$
 ${faqHtml(homeFaq)}
 <p style="margin-top:1.6rem"><a href="/faq">See all the questions</a></p></div></section>
 ${last('footer')}`,
+});
+
+/* ---------- Play online ---------- */
+const playFaq = [
+  ['Is the online game free?', 'Yes. It runs in your browser, with nothing to download, no sign-up and no ads.'],
+  ['Can two people play?', 'Yes. Choose 2 players and take turns on the same screen. The app takes up to six.'],
+  ['Do you need the exact number to win?', 'You need to land exactly on 100. Roll too high and you bounce back by the extra squares.'],
+  ['What’s different in the app?', 'The free app has a new board layout every game, eight game modes, 27 chance cards, up to six players, and boards and pieces to unlock. It also works offline.'],
+];
+page({
+  path: '/play', crumb: 'Play online', title: 'Play Snakes and Ladders Online Free: Fires and Ladders',
+  desc: 'Play a full 100-square game of snakes and ladders in your browser, with fires for snakes. One or two players, free, no download and no sign-up.',
+  js: `\n<script src="${asset('game.js')}" defer></script>`,
+  ld: [faqLd(playFaq)],
+  body: `<section class="band paper" id="play" style="padding-top:2.4rem"><div class="wrap">
+<h1 style="color:#a32411;font-size:clamp(2.3rem,5vw,3.8rem);margin-bottom:.8rem">Play snakes and ladders online</h1>
+<p class="lead">Fires replace the snakes. Climb the ladders, dodge the flames and be first to land on 100. Take on Robo, or pass the screen to a friend.</p>
+${webGame(true)}
+</div></section>
+<section class="band night"><div class="wrap prose"><h2>How it works</h2>
+<ul class="plain"><li><strong>Roll.</strong> Your piece moves by itself, so there’s no counting to do here.</li><li><strong>Climb.</strong> Land at the foot of a ladder and go straight to the top.</li><li><strong>Slide.</strong> Land on a fire and go down the hose.</li><li><strong>Take a chance.</strong> Teal question marks deal you a card. It could be good news or bad.</li></ul>
+<h2>Quick questions</h2><div class="faq">${faqHtml(playFaq)}</div>
+<p class="next"><a href="/printables">Print a board to play on paper</a><a href="/snakes-and-ladders">Snakes and ladders rules, odds and history</a></p></div></section>` + last('play_footer', 'Want the whole crew to play?'),
+});
+
+/* ---------- Printables ---------- */
+const sheets = [
+  ['fires-and-ladders-board', 'Game board', 'A full-colour 100-square board with the rules on the page.', '1 page'],
+  ['colour-in-board', 'Colour-in board', 'The same board in outline. It uses less ink, and keeps them busy before the game starts.', '1 page'],
+  ['pieces-and-dice', 'Pieces and dice', 'Six stand-up pieces and a dice to cut, fold and glue.', '1 page'],
+  ['chance-cards', 'Chance cards', 'Twelve cards from the app. Draw one when you land on a question mark.', '1 page'],
+  ['counting-worksheets', 'Counting worksheets', 'Missing numbers to 100, counting on, and ladder and hose sums. Answers included.', '4 pages'],
+];
+page({
+  path: '/printables', crumb: 'Printables', title: 'Free Printable Snakes and Ladders Board, Cards and Worksheets',
+  desc: 'Free A4 PDFs: a firefighter snakes and ladders board, a colour-in version, pieces and dice, chance cards and counting worksheets with answers.',
+  ld: [{ '@type': 'ItemList', name: 'Free Fires and Ladders printables', itemListElement: sheets.map(([f, n, t], i) => ({ '@type': 'ListItem', position: i + 1, name: n, description: t, url: `${SITE}/printables/${f}.pdf` })) }],
+  body: hero('firehouse', 'Printables', 'Free printable snakes and ladders', '<strong>Print a firefighter snakes and ladders game at home or at school.</strong> Everything is A4, free and ready to download, with no sign-up.') + `
+<section class="band paper"><div class="wrap"><h2>Pick your sheets</h2><ul class="sheets">${sheets.map(([f, n, t, p]) => `<li><img src="${asset(`printables/${f}.webp`)}" alt="Preview of the ${n.toLowerCase()}" width="560" height="672" loading="lazy"><h3>${n}</h3><p>${t} <span class="fine">PDF, ${p}.</span></p><a class="btn small" href="${asset(`printables/${f}.pdf`)}" onclick="trackEvent('printable_download',{sheet:'${f}'})" download="${f}.pdf">Download<span class="sr"> the ${n.toLowerCase()}</span></a></li>`).join('')}</ul></div></section>
+<section class="band night"><div class="wrap prose"><h2>What you need to play</h2><p>The board, one dice and a piece for each player. Coins or buttons work if you’d rather not cut anything out. The chance cards are optional: without them, treat the question marks as ordinary squares.</p>
+<h2>For schools, libraries and fire stations</h2><p>Print as many copies as you like for a class, a library table or a station open day. If you’d like to share them online, please link to this page so people get the latest version. Questions? Email <a href="mailto:hello@tayloriellos.co.uk">hello@tayloriellos.co.uk</a>.</p>
+<p class="next"><a href="/play">Play online instead</a><a href="/parents">Guide for parents and teachers</a></p></div></section>` + last('printables', 'No printer? No problem'),
+});
+
+/* ---------- Android testers ---------- */
+const testerMail = 'mailto:hello@tayloriellos.co.uk?subject=' + encodeURIComponent('Fires and Ladders: Android tester') + '&amp;body=' + encodeURIComponent('Hi, I’d like to test Fires and Ladders on Android.\n\nThe Google account email I use on Google Play:\nMy phone or tablet:\n\nI’m 18 or over.\n');
+page({
+  path: '/android', crumb: 'Android testers', title: 'Fires and Ladders for Android: Help Test It',
+  desc: 'Fires and Ladders isn’t on Google Play yet. Grown-ups with an Android phone or tablet can volunteer to test it before it comes out.',
+  body: hero('wildfire', 'Android testers', 'Help bring it to Android', '<strong>Fires and Ladders isn’t on Google Play yet, and we need testers to get it there.</strong> If you’re 18 or over with an Android phone or tablet, you can help.') + `
+<section class="band paper"><div class="wrap prose"><h2>What we’re asking</h2>
+<ol><li>Email us the Google account address you use on Google Play.</li><li>When a testing place is ready, we’ll send you a link to join and install the game.</li><li>Stay signed up for at least 14 days in a row, because Google can require that before a game is released.</li><li>Play when you like, with the family if you want, and tell us about anything odd.</li></ol>
+<p><a class="btn" href="${testerMail}" onclick="trackEvent('android_tester_email',{})">Email us to join</a></p>
+<p class="fine">This opens your email app. Or write to hello@tayloriellos.co.uk yourself.</p>
+<h2>What happens to your email address</h2><p>We’ll use it to add you to the test on Google Play and to write to you about it. We won’t add you to a mailing list. Ask at any time and we’ll take you off and delete it.</p>
+<h2>Can’t wait?</h2><p class="next"><a href="/play">Play in your browser</a><a href="/printables">Print the board game</a></p></div></section>` + last('android', 'Got an iPad in the house?'),
 });
 
 /* ---------- How to play ---------- */
@@ -321,7 +380,7 @@ page({
 <h2>Quick answers</h2><div class="faq">${faqHtml(guideFaq)}</div>
 <h2>Play it with firefighters</h2>
 <p>Fires and Ladders is our free version for iPhone and iPad. Fires replace the snakes, the board changes every game, and you can play the computer when nobody else is around.</p>
-<p class="next"><a href="/#play">Play a round in your browser</a><a href="/how-to-play">Read the full rules</a></p>
+<p class="next"><a href="/play">Play a full game in your browser</a><a href="/printables">Print a free board</a><a href="/how-to-play">Read the full rules</a></p>
 </div></section>` + last('guide', 'Swap the snakes for fires'),
 });
 
@@ -338,7 +397,7 @@ page({
 <h2>Data</h2><p>There’s no account, chat or social feed. Player names and saved games stay on the device. The app does send usage and crash data to Google Firebase, tied to random identifiers. The <a href="https://www.tayloriellos.co.uk/privacy#fires-and-ladders">privacy policy</a> has the full detail.</p>
 <h2>Offline and on the move</h2><p>No Wi-Fi or mobile data is needed to play. The game saves itself, so you can stop whenever you arrive.</p>
 <h2>Accessibility</h2><p>The iPhone and iPad game supports VoiceOver.</p>
-<h2>In class, or at a fire station open day</h2><p>Up to six players can share one iPad. Try Team Up for a bigger group: Red Watch against Blue Watch, with children taking turns to roll for their side.</p><p>Questions are welcome at <a href="mailto:hello@tayloriellos.co.uk">hello@tayloriellos.co.uk</a>.</p>
+<h2>In class, or at a fire station open day</h2><p>Up to six players can share one iPad. Try Team Up for a bigger group: Red Watch against Blue Watch, with children taking turns to roll for their side.</p><p>There are <a href="/printables">free printables</a> too: a board, pieces, chance cards and counting worksheets with answers.</p><p>Questions are welcome at <a href="mailto:hello@tayloriellos.co.uk">hello@tayloriellos.co.uk</a>.</p>
 <h2>More questions</h2><div class="faq">${faqHtml(faqs['Children'])}</div>
 </div></section>` + last('parents', 'Ready for family game night?'),
 });
@@ -360,7 +419,10 @@ page({
   body: hero('harbour', 'Press', 'Press kit', 'Fires and Ladders is a free snakes and ladders board game with a firefighter twist. Players climb ladders, dodge fires and race to the exit on square 100. It supports 2 to 6 players on one device and works offline.') + `
 <section class="band paper"><div class="wrap split"><div><h2>Fact sheet</h2><table>${facts.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</table>
 <p><a class="btn" href="/press-kit/fires-and-ladders-press-kit.zip" download>Download the press kit</a></p><p class="fine">13 screenshots, 6 painted scenes, icon, banner, gameplay clip and fact sheet, 16 MB. You’re welcome to use them in coverage of the game. The gameplay clip is <a href="/video/gameplay.mp4">here as an MP4</a>.</p></div>
-<div style="max-width:290px;margin:auto">${clip('gameplay', 'Gameplay clip')}</div></div></section>` + last('press', 'Try it yourself'),
+<div style="max-width:290px;margin:auto">${clip('gameplay', 'Gameplay clip')}</div></div></section>
+<section class="band night"><div class="wrap prose"><h2>Story ideas</h2>
+<h3>Does going first help at snakes and ladders?</h3><p>We simulated 750,000 games to find out. With two players, whoever goes first wins ${odds[0][4]}% of the time. With six, the first player wins ${odds[4][4]}% and the last ${odds[4][5]}%. <a href="/snakes-and-ladders">See the numbers and how we got them</a>.</p>
+<h3>A free activity for families and schools</h3><p>A <a href="/printables">printable board, pieces, cards and counting worksheets</a>, free with no sign-up. There’s also a <a href="/play">version to play in a browser</a>.</p></div></section>` + last('press', 'Try it yourself'),
 });
 
 page({ path: '/404', title: 'Page not found: Fires and Ladders', desc: 'That page isn’t here.', noindex: true, body: hero('downtown', 'Lost', 'Down the hose!', 'That page isn’t here. You’ve slid back to square 1.') + `<section class="band night"><div class="wrap"><p class="next"><a href="/">Back to the start</a><a href="/how-to-play">How to play</a><a href="/faq">FAQ</a></p></div></section>` });

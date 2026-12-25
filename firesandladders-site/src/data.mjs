@@ -1,6 +1,8 @@
 // Facts about the game, taken from the iOS app's source (version 2.0.2). Change them here, then run build.mjs.
 export const SITE = 'https://firesandladders.tayloriellos.co.uk';
 export const STORE = 'https://apps.apple.com/app/fires-and-ladders/id6755175089';
+// App Store Connect counts installs by campaign (ct). pt is the Tayloriellos provider token, the same one the other apps use.
+export const storeLink = where => `https://apps.apple.com/app/id6755175089?pt=308593&ct=web_${where}&mt=8`;
 export const VERSION = '2.0.2';
 export const UPDATED = '2026-12-25';
 
@@ -115,7 +117,7 @@ export const faqs = {
   'Getting the game': [
     ['Is Fires and Ladders free?', 'Yes. It’s free to download and play, with no in-app purchases and no subscriptions. Ads pay for the game.'],
     ['Which iPhones and iPads does it work on?', 'Any iPhone or iPad running iOS or iPadOS 26.0 or later. It has its own iPad layout and works in portrait and landscape.'],
-    ['Is Fires and Ladders on Android?', 'Not yet. The Android version is being tested and isn’t on Google Play.'],
+    ['Is Fires and Ladders on Android?', 'Not yet. The Android version is being tested and isn’t on Google Play. Grown-ups can <a href="/android">volunteer to test it</a>.'],
     ['How big is the download?', 'About 67 MB.'],
     ['Do I need an account?', 'No. There’s nothing to sign up for. If you’re signed in to Game Center, your wins can go on the leaderboards.'],
   ],

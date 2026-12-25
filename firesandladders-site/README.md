@@ -12,6 +12,10 @@ After any change run `node firesandladders-site/src/build.mjs`. It rebuilds the 
 
 Artwork and clips in `public/images` and `public/video` come from the iOS app (`FiresAndLadders` repo), captured with its debug-only `-shot` screenshot mode.
 
+`/play` and the home page share `webGame()` in `build.mjs` and `public/game.js`. The printable PDFs come from `src/printables.mjs`: run it, then rebuild. It repeats the ladder, fire and chance squares from `game.js`, so change both together.
+
+App Store links carry a campaign name (`web_` plus where the button is), which shows installs by source in App Store Connect > Analytics > Acquisition > Campaigns. The QR code on the printables opens `/get`, a redirect in `firebase.json`, so its destination can change after sheets are printed.
+
 ## Publishing
 
 Pushing to main does not publish this site. After pushing, run the "Deploy Fires and Ladders site" workflow from the Actions tab.

@@ -98,7 +98,15 @@ p{margin:0 0 1rem;max-width:62ch;text-wrap:pretty}
 .frame{position:relative;padding:clamp(7px,1.2vw,14px);border-radius:14px;background:linear-gradient(135deg,#a8612f,var(--wood) 40%,#48210d);box-shadow:inset 0 0 0 2px #dba04e,0 16px 34px rgb(64 31 10/.35)}
 .frame svg{width:100%;border-radius:5px;touch-action:manipulation}
 .t0{fill:#fdf2db}.t1{fill:#efdcb8}
-.num{font:700 19px var(--body);fill:#73472a}
+.num{font:700 19px var(--body);fill:#73472a;stroke:#fdf2db;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.over .share{background:none;border:0;color:var(--gold);font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px}
+.demo.full{grid-template-columns:minmax(0,680px) 290px;justify-content:center}
+.demo.full .side{position:sticky;top:84px}
+.pick .players span{width:auto;height:46px;padding:0 .8rem;font-weight:700;white-space:nowrap}
+.sheets{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2.6rem 1.8rem}
+.sheets img{width:100%;aspect-ratio:1/1.2;object-fit:contain;background:var(--tile);border-radius:16px;padding:1rem;margin-bottom:1rem}
+.sheets h3{margin-bottom:.4rem}
+.sheets p{margin-bottom:.9rem;line-height:1.45}
 .sq-chance{fill:#bfe3dd}.sq-fire{fill:#f6c6a8}.sq-exit{fill:#2f9a55}
 .exit-t{font:900 italic 27px var(--display);fill:#fff;text-anchor:middle}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:lick 1.1s ease-in-out infinite alternate}
@@ -292,7 +300,8 @@ footer nav a{color:var(--text);padding:.3rem 0}
   .hero .phone{width:min(270px,78%);margin-inline:auto}
   .hero .get .btn{width:100%}
   .qr{display:none}
-  .answer .wrap,.demo,.split,.modes{grid-template-columns:1fr}
+  .answer .wrap,.demo,.demo.full,.split,.modes{grid-template-columns:1fr}
+  .demo.full .side{position:static}.demo.full .pick{order:1}.demo.full .side{margin-top:-.4rem}
   .side{grid-template-columns:auto 1fr;text-align:left;justify-items:start;gap:.7rem 1.1rem}
   .pick,.side .btn,.side .fine{grid-column:1/-1}
   .scene3{width:72px;height:72px;margin:.5rem;scale:.8}
