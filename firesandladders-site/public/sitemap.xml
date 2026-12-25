@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://firesandladders.tayloriellos.co.uk/</loc></url>
-  <url><loc>https://firesandladders.tayloriellos.co.uk/how-to-play</loc></url>
-  <url><loc>https://firesandladders.tayloriellos.co.uk/parents</loc></url>
-  <url><loc>https://firesandladders.tayloriellos.co.uk/press</loc></url>
+  <url><loc>https://firesandladders.tayloriellos.co.uk/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://firesandladders.tayloriellos.co.uk/how-to-play</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://firesandladders.tayloriellos.co.uk/game-modes</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://firesandladders.tayloriellos.co.uk/chance-cards</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://firesandladders.tayloriellos.co.uk/fire-station</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://firesandladders.tayloriellos.co.uk/snakes-and-ladders</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://firesandladders.tayloriellos.co.uk/parents</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://firesandladders.tayloriellos.co.uk/faq</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://firesandladders.tayloriellos.co.uk/press</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

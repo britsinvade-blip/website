@@ -29,6 +29,8 @@
     if (loaded) gtag('event', 'app_store_click', { app_name: 'Fires & Ladders', location: where });
   };
 
+  window.trackEvent = function (name, params) { if (loaded) gtag('event', name, params); };
+
   document.addEventListener('DOMContentLoaded', function () {
     var bar = document.getElementById('consent');
     if (!read()) bar.hidden = false;

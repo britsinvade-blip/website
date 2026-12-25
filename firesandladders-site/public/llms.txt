@@ -1,0 +1,90 @@
+# Fires and Ladders
+
+> Fires and Ladders is a free snakes and ladders board game for iPhone and iPad with a firefighter twist. Two to six players share one device, or play the computer. Ladders move you up, fires send you down a hose, and the first to land on square 100 wins. It works offline and has ads but no in-app purchases.
+
+- App Store: https://apps.apple.com/app/fires-and-ladders/id6755175089
+- Developer: Tayloriellos, Tring, UK (hello@tayloriellos.co.uk)
+- Requires: iOS or iPadOS 26.0 or later. Rated 4+. Version 2.0.2. The Android version is in testing and is not on Google Play.
+
+## Pages
+
+- [Fires and Ladders: Free Snakes and Ladders Game for iPhone, iPad](https://firesandladders.tayloriellos.co.uk/): Climb the ladders, dodge the fires and be first out! A free firefighter snakes and ladders game for 2 to 6 players. Works offline, nothing to buy.
+- [How to Play Fires and Ladders: Rules in 6 Steps](https://firesandladders.tayloriellos.co.uk/how-to-play): The full rules of Fires and Ladders: rolling, ladders, fires, chance cards and how to win. Roll, count, climb and be first to land on square 100.
+- [All 8 Fires and Ladders Game Modes, Explained](https://firesandladders.tayloriellos.co.uk/game-modes): Quick Shift, Storm Mode, Team Up and more: what all 8 Fires and Ladders game modes change, how many can play and which one suits your family.
+- [All 27 Fires and Ladders Chance Cards and What They Do](https://firesandladders.tayloriellos.co.uk/chance-cards): Every Fires and Ladders chance card, with its picture and what it does: the 12 in the Classic Deck and 15 more in four packs to unlock.
+- [Fire Station: Boards, Pieces, Ranks and Medals to Unlock](https://firesandladders.tayloriellos.co.uk/fire-station): Everything you can unlock in Fires and Ladders by playing: 7 boards, 12 pieces, 6 dice, 5 celebrations, 15 ranks and 10 medals. Nothing costs money.
+- [Snakes and Ladders Guide: Rules, Odds and History](https://firesandladders.tayloriellos.co.uk/snakes-and-ladders): How to play snakes and ladders, how long a game takes, whether going first helps and where it came from. With results from 750,000 simulated games.
+- [Fires and Ladders for Parents and Teachers: Ads, Data, Age](https://firesandladders.tayloriellos.co.uk/parents): What parents and teachers ask about Fires and Ladders: age rating, ads, data, cost, offline play and counting practice. Plain answers, nothing hidden.
+- [Fires and Ladders FAQ: Price, Players, Offline, Android](https://firesandladders.tayloriellos.co.uk/faq): Short answers about Fires and Ladders: is it free, how many can play, does it work offline, is it on Android, what age is it for and how do unlocks work?
+- [Fires and Ladders Press Kit: Screenshots, Facts, Video](https://firesandladders.tayloriellos.co.uk/press): Press kit for Fires and Ladders, the free firefighter snakes and ladders game for iPhone and iPad. Fact sheet, screenshots, icon and gameplay video.
+
+## Questions and answers
+
+### Is Fires and Ladders free?
+Yes. It’s free to download and play, with no in-app purchases and no subscriptions. Ads pay for the game.
+
+### Which iPhones and iPads does it work on?
+Any iPhone or iPad running iOS or iPadOS 26.0 or later. It has its own iPad layout and works in portrait and landscape.
+
+### Is Fires and Ladders on Android?
+Not yet. The Android version is being tested and isn’t on Google Play.
+
+### How big is the download?
+About 67 MB.
+
+### Do I need an account?
+No. There’s nothing to sign up for. If you’re signed in to Game Center, your wins can go on the leaderboards.
+
+### How many people can play?
+Two to six on one iPhone or iPad, passing it round. You can also play against the computer, or mix people and computer players.
+
+### Can I play on my own?
+Yes. Add one or more computer players and they’ll take their own turns.
+
+### Does it need Wi-Fi?
+No. It works offline, so you can play in the car, on a flight or in a waiting room.
+
+### Is it like snakes and ladders?
+Yes. It’s the same classic race to square 100, with fires in place of snakes. You slide down a fire hose instead of a snake. It adds chance cards, eight game modes and a fire station to build.
+
+### Do you need the exact number to finish?
+As standard, yes: you must land exactly on 100. Turn that off in Settings and a roll that’s too high bounces you back by the extra squares.
+
+### Do you get another go if you roll a six?
+No. Everyone gets one roll a turn, whatever the number. Some chance cards give you an extra roll.
+
+### Is the board the same every time?
+No. The ladders, fires and chance squares move to new places for each new game.
+
+### Can we stop halfway and finish later?
+Yes. The game saves itself and you can pick it up where you left off.
+
+### How long does a game take?
+It depends on the dice. In our simulation, a two-player game took 56 rolls on average and a four-player game took 93. Quick Shift mode is shorter because everyone starts on square 31.
+
+### What age is it for?
+Anyone who can count to six. It’s rated 4+ on the App Store, and it’s fun for grown-ups too.
+
+### Does it help children learn to count?
+It gives them counting practice. Players count the squares and drag their own piece, and the game gently asks them to try again if the number’s wrong.
+
+### Are there ads?
+Yes: a banner, and an occasional full-screen ad after a game. They pay for the game, so nothing inside it costs money.
+
+### Can my child spend money by accident?
+Not in the game. There are no in-app purchases, and wheel spins can’t be bought.
+
+### Is there any chat?
+No. There’s no chat, no social feed and no way to message other players.
+
+### Does it work with VoiceOver?
+Yes. The iPhone and iPad game supports VoiceOver.
+
+### How do you unlock new boards and pieces?
+By playing. Every finished game earns XP, whoever wins. New ranks and the 7-day shift roster earn spins of the Callout Wheel, and each spin wins something you don’t have yet.
+
+### How many ranks are there?
+Fifteen, from Probie to Legend. Legend takes 60,900 XP.
+
+### How many chance cards are there?
+Twenty-seven: twelve in the Classic Deck and fifteen more in four packs you unlock.
