@@ -15,3 +15,5 @@ Artwork and clips in `public/images` and `public/video` come from the iOS app (`
 ## Publishing
 
 Pushing to main does not publish this site. After pushing, run the "Deploy Fires and Ladders site" workflow from the Actions tab.
+
+The press kit zip and `public/images/share.jpg` (the link-preview image, 1200×630) are made by hand, so refresh them when the art or facts change, then rebuild.

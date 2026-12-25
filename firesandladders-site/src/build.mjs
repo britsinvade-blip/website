@@ -56,7 +56,10 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/images/${share}">
+<meta property="og:image" content="${SITE}${asset(`images/${share}`)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Snakes and ladders just caught fire: a burning tower beside the Fires and Ladders game on a phone">
 <meta name="twitter:card" content="summary_large_image">`}
 <meta name="theme-color" content="#140b18">
 <link rel="icon" href="/favicon.ico">
@@ -356,7 +359,7 @@ page({
   desc: 'Press kit for Fires and Ladders, the free firefighter snakes and ladders game for iPhone and iPad. Fact sheet, screenshots, icon and gameplay video.',
   body: hero('harbour', 'Press', 'Press kit', 'Fires and Ladders is a free snakes and ladders board game with a firefighter twist. Players climb ladders, dodge fires and race to the exit on square 100. It supports 2 to 6 players on one device and works offline.') + `
 <section class="band paper"><div class="wrap split"><div><h2>Fact sheet</h2><table>${facts.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</table>
-<p><a class="btn" href="/press-kit/fires-and-ladders-press-kit.zip" download>Download the press kit</a></p><p class="fine">Icon, screenshots and fact sheet, 3.8 MB. You’re welcome to use them in coverage of the game. The gameplay clip is <a href="/video/gameplay.mp4">here as an MP4</a>.</p></div>
+<p><a class="btn" href="/press-kit/fires-and-ladders-press-kit.zip" download>Download the press kit</a></p><p class="fine">13 screenshots, 6 painted scenes, icon, banner, gameplay clip and fact sheet, 16 MB. You’re welcome to use them in coverage of the game. The gameplay clip is <a href="/video/gameplay.mp4">here as an MP4</a>.</p></div>
 <div style="max-width:290px;margin:auto">${clip('gameplay', 'Gameplay clip')}</div></div></section>` + last('press', 'Try it yourself'),
 });
 
