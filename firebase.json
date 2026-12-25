@@ -10,6 +10,16 @@
     ],
     "redirects": [
       {
+        "source": "/firesandladders",
+        "destination": "https://firesandladders.tayloriellos.co.uk/",
+        "type": 301
+      },
+      {
+        "source": "/firesandladders.html",
+        "destination": "https://firesandladders.tayloriellos.co.uk/",
+        "type": 301
+      },
+      {
         "source": "/spettle",
         "destination": "/apps",
         "type": 301

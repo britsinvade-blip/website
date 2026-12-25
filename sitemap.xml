@@ -94,47 +94,6 @@
     </image:image>
   </url>
 
-  <!-- Fires & Ladders Product Page -->
-  <url>
-    <loc>https://www.tayloriellos.co.uk/firesandladders.html</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-icon.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-01.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-02.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-03.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-04.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-05.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-06.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-07.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-08.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-09.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.tayloriellos.co.uk/images/firesandladders-screen-10.webp</image:loc>
-    </image:image>
-  </url>
-
   <!-- Tic Tac More Product Page -->
   <url>
     <loc>https://www.tayloriellos.co.uk/tictacmore.html</loc>
