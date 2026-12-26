@@ -33,7 +33,7 @@ const faqLd = list => ({ '@type': 'FAQPage', mainEntity: list.map(([a, b]) => ({
 /* ---------- Shell ---------- */
 const NAV = [['/play', 'Play online'], ['/how-to-play', 'How to play'], ['/game-modes', 'Game modes'], ['/fire-station', 'Fire station'], ['/printables', 'Printables'], ['/parents', 'Parents'], ['/faq', 'FAQ']];
 const pages = [];
-function page({ path, title, desc, body, ld = [], js = '', crumb, share = 'share.jpg', noindex }) {
+function page({ path, title, desc, body, ld = [], js = '', crumb, share = 'share.jpg', noindex, head = '' }) {
   const url = SITE + path, links = NAV.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   if (title.length > 65) throw new Error(`Title too long (${title.length}): ${title}`);
   if (desc.length > 160) throw new Error(`Description too long (${desc.length}): ${desc}`);
@@ -65,7 +65,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/images/icon.png">
 <link rel="stylesheet" href="${asset('styles.css')}">
-<script src="${asset('consent.js')}"></script>
+${head}<script src="${asset('consent.js')}"></script>
 ${noindex ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`}
 </head>
 <body>
@@ -267,17 +267,52 @@ page({
 });
 
 /* ---------- Android testers ---------- */
-const testerMail = 'mailto:hello@tayloriellos.co.uk?subject=' + encodeURIComponent('Fires and Ladders: Android tester') + '&amp;body=' + encodeURIComponent('Hi, I’d like to test Fires and Ladders on Android.\n\nThe Google account email I use on Google Play:\nMy phone or tablet:\n\nI’m 18 or over.\n');
+const testersJs = `\n<script src="${asset('testers.js')}" defer></script>`;
 page({
   path: '/android', crumb: 'Android testers', title: 'Fires and Ladders for Android: Help Test It',
-  desc: 'Fires and Ladders isn’t on Google Play yet. Grown-ups with an Android phone or tablet can volunteer to test it before it comes out.',
-  body: hero('wildfire', 'Android testers', 'Help bring it to Android', '<strong>Fires and Ladders isn’t on Google Play yet, and we need testers to get it there.</strong> If you’re 18 or over with an Android phone or tablet, you can help.') + `
-<section class="band paper"><div class="wrap prose"><h2>What we’re asking</h2>
-<ol><li>Email us the Google account address you use on Google Play.</li><li>When a testing place is ready, we’ll send you a link to join and install the game.</li><li>Stay signed up for at least 14 days in a row, because Google can require that before a game is released.</li><li>Play when you like, with the family if you want, and tell us about anything odd.</li></ol>
-<p><a class="btn" href="${testerMail}" onclick="trackEvent('android_tester_email',{})">Email us to join</a></p>
-<p class="fine">This opens your email app. Or write to hello@tayloriellos.co.uk yourself.</p>
-<h2>What happens to your email address</h2><p>We’ll use it to add you to the test on Google Play and to write to you about it. We won’t add you to a mailing list. Ask at any time and we’ll take you off and delete it.</p>
+  desc: 'Fires and Ladders isn’t on Google Play yet. Grown-ups in the UK with an Android phone or tablet can sign up to test it before it comes out.',
+  js: testersJs,
+  body: hero('wildfire', 'Android testers', 'Help bring it to Android', '<strong>Fires and Ladders isn’t on Google Play yet, and we need testers to get it there.</strong> If you’re 18 or over, in the UK, and have an Android phone or tablet, you can help.') + `
+<section class="band paper"><div class="wrap prose">
+<form class="form" id="join-form" novalidate><h2>Join the test crew</h2>
+<label for="join-name">First name</label><input id="join-name" autocomplete="given-name" maxlength="60" required>
+<label for="join-email">Google Play email address</label><input id="join-email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="join-email-help">
+<p class="fine" id="join-email-help">The Google account you use in the Play Store. To check, open the Play Store and tap your profile picture.</p>
+<p class="fine" id="join-email-note" hidden><strong>That isn’t a Gmail address.</strong> It’s fine if it’s the one the Play Store shows.</p>
+<label for="join-device">Phone or tablet (optional)</label><input id="join-device" maxlength="60" autocomplete="off" placeholder="Pixel 8, Galaxy Tab A9">
+<div class="trap" aria-hidden="true"><label for="join-website">Leave this empty</label><input id="join-website" tabindex="-1" autocomplete="off"></div>
+<label class="tick"><input type="checkbox" id="join-consent" required><span>I’m 18 or over. Email me the invitation to test Fires and Ladders on Android, and messages about the test while it runs.</span></label>
+<button class="btn" id="join-submit" type="submit">Sign me up</button>
+<p class="error" id="join-error" role="alert" hidden></p>
+</form>
+<div class="form" id="join-sent" tabindex="-1" hidden><h2>You’re on the list!</h2>
+<p id="join-next-auto" hidden>We’ve emailed your invitation. Open it on your Android phone or tablet to install the game.</p>
+<p id="join-next-hand" hidden>We’ll add you to the tester list on Google Play, then email you the link to install the game. We add people in batches, so it can take a few days.</p>
+<p>Look out for an email to <strong id="join-sent-to"></strong>. If it isn’t there in a few minutes, check your spam folder.</p>
+<p class="next"><a href="/play">Play in your browser while you wait</a></p></div>
+<h2>What we’re asking</h2>
+<ol><li>Sign up with the Google account you use on Google Play.</li><li>Open our email on your Android device and follow the link to install the game.</li><li>Stay signed up for at least 14 days in a row, because Google asks for that before a new game can be released.</li><li>Play when you like, with the family if you want, and tell us about anything odd.</li></ol>
+<h2>What happens to your details</h2><p>We use them to add you to the test on Google Play and to email you about it: your invitation, a reminder if you need one, a question after a week and the odd update. We won’t add you to a mailing list. Every email has a link to leave, which deletes your details straight away. The <a href="https://www.tayloriellos.co.uk/privacy#fires-and-ladders-testers">privacy policy</a> has the rest.</p>
 <h2>Can’t wait?</h2><p class="next"><a href="/play">Play in your browser</a><a href="/printables">Print the board game</a></p></div></section>` + last('android', 'Got an iPad in the house?'),
+});
+
+/* A tester's own page, opened from our emails. Their key is after the #, and is taken out of the address before analytics can load. */
+page({
+  path: '/tester', title: 'Your Android test: Fires and Ladders', desc: 'Your page for the Fires and Ladders Android test.', noindex: true, js: testersJs,
+  head: `<script>if(/^#[a-f0-9]{48}$/.test(location.hash)){sessionStorage.setItem('tester',location.hash.slice(1));history.replaceState(null,'',location.pathname)}</script>\n`,
+  body: hero('firehouse', 'Your Android test', 'Crew room', 'Your page for the Fires and Ladders Android test.') + `
+<section class="band paper"><div class="wrap prose">
+<p id="t-loading">Finding your page…</p><noscript><p>This page needs JavaScript.</p></noscript>
+<div class="form" id="t-gone" hidden><p id="t-gone-text"></p><p class="next"><a href="/android">Sign up to test</a><a href="/play">Play in your browser</a></p></div>
+<div id="tester" hidden>
+<div class="form"><h2>Hello, <span id="t-name"></span></h2>
+<div id="t-out"><p>Have you installed the game from Google Play? Tell us, and we’ll start counting your 14 days.</p><button class="btn" id="t-joined" type="button">I’ve installed it</button><p class="error" id="t-error" role="alert" hidden></p></div>
+<div id="t-in" hidden><p class="lead"><strong id="t-day"></strong></p><div class="days"><i id="t-bar"></i></div><p id="t-until"></p></div>
+<div id="t-links" hidden><h3>Getting the game</h3><p>If Google asks you to sign in, use <strong id="t-email"></strong>.</p><p id="t-group" hidden>First, <a id="t-group-link">join the testers’ group</a>.</p><p><a href="https://play.google.com/apps/testing/tayloriellos.fireandladders">Accept your invitation and install</a></p></div></div>
+<form class="form" id="t-feedback" novalidate><h2>Tell us what you think</h2><label for="t-text">What’s good, what’s odd, what’s slow?</label><textarea id="t-text" maxlength="2000"></textarea>
+<p style="margin-top:1rem"><button class="btn" id="t-send" type="submit">Send feedback</button></p><p class="error" id="t-feedback-error" role="alert" hidden></p><p id="t-thanks" role="status" hidden><strong>Thank you. We read every message.</strong></p></form>
+<h2>Leaving</h2><p>You can stop at any time. We’ll delete your details and won’t email you again.</p><p><button class="btn small" id="t-leave" type="button">Leave the test</button></p><p class="error" id="t-leave-error" role="alert" hidden></p>
+</div></div></section>`,
 });
 
 /* ---------- How to play ---------- */

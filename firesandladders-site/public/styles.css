@@ -327,3 +327,19 @@ footer nav a{color:var(--text);padding:.3rem 0}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .engine{animation:none;left:8%}
 }
+
+/* Android test: sign-up form and the tester's page */
+.form{background:#fffaf0;border:2px solid #dcc08f;border-radius:20px;padding:clamp(1.3rem,3vw,2.2rem);margin:0 0 2.5rem}
+.form h2{margin-top:0}
+.form>label{display:block;font-weight:700;margin:1.2rem 0 .35rem}
+.form input:not([type=checkbox]),.form textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #dcc08f;border-radius:12px;padding:.75rem .9rem}
+.form input:focus,.form textarea:focus{border-color:var(--red)}
+.form textarea{min-height:8.5rem;resize:vertical}
+.form .fine{margin:.4rem 0 0}
+.form .tick{display:flex;gap:.75rem;align-items:flex-start;font-weight:500;margin:1.5rem 0}
+.form .tick input{flex:none;width:1.5rem;height:1.5rem;margin:.05rem 0 0;accent-color:var(--red)}
+.form .error{color:#a32411;font-weight:700;margin:1rem 0 0}
+.form .trap{position:absolute;left:-9999px}
+.form .days{height:1.1rem;border-radius:99px;background:var(--tile);overflow:hidden;margin:.8rem 0}
+.form .days i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--ember),var(--gold))}
+[hidden]{display:none!important}
