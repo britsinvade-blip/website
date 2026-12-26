@@ -9,6 +9,9 @@ const asset = f => `/${f}?v=${createHash('sha256').update(readFileSync(new URL(f
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 const cta = (where, text = 'Get it free on the App Store', cls = '') => `<a class="btn ${cls}" href="${esc(storeLink(where))}" onclick="track('${where}')">${text}</a>`;
+// Android isn't on Google Play yet, so its button opens the tester sign-up. `src` shows in the admin page as where they came from.
+const android = (where, text, cls = '', path = '') => `<a class="btn brass ${cls}" href="${path === '/android' ? '#join-form' : `/android?src=site_${where}`}" onclick="trackEvent('android_test_click',{place:'${where}'})">${text}</a>`;
+const stores = (where, path) => cta(where, '<span><small>iPhone and iPad</small>App Store</span>', 'store') + android(where, '<span><small>Android</small>Join the test</span>', 'store', path);
 const scene = (n, alt = '', eager = false) => `<picture><source media="(max-width:760px)" srcset="/images/scenes/${n}-tall.webp"><img src="/images/scenes/${n}-1920.webp" srcset="/images/scenes/${n}-960.webp 960w, /images/scenes/${n}-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}></picture>`;
 const clip = (n, label) => `<div class="phone"><video data-loop muted loop playsinline preload="none" poster="/video/${n}.webp" aria-label="${label}" width="480" height="1044"><source src="/video/${n}.mp4" type="video/mp4"></video></div>`;
 const allFaqs = Object.values(faqs).flat();
@@ -70,7 +73,7 @@ ${noindex ? '' : `<script type="application/ld+json">${JSON.stringify({ '@contex
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/images/icon-180.webp" alt="" width="40" height="40">Fires and Ladders</a><nav aria-label="Main">${links}</nav>${cta('header', 'Get the game', 'small')}<details><summary>Menu</summary><nav aria-label="Menu">${links}</nav></details></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/images/icon-180.webp" alt="" width="40" height="40">Fires and Ladders</a><nav aria-label="Main">${links}</nav><div class="gets">${cta('header', 'App Store', 'small')}${android('header', 'Android', 'small', path)}</div><details><summary>Menu</summary><nav aria-label="Menu">${links}</nav></details></div></header>
 <main id="main">
 ${body}
 </main>
@@ -79,7 +82,7 @@ ${body}
 <p>Made in Tring by <a href="https://www.tayloriellos.co.uk/">Tayloriellos</a>. <a href="https://www.tayloriellos.co.uk/privacy#fires-and-ladders">Privacy</a> · <a href="mailto:hello@tayloriellos.co.uk">Contact</a> · <button class="link" id="consent-open" type="button">Cookie choices</button></p>
 <p class="fine">Apple, iPhone, iPad, Game Center and App Store are trademarks of Apple Inc.</p>
 </div></footer>
-<div class="bar">${cta('mobile_bar')}</div>
+<div class="bar">${stores('mobile_bar', path)}</div>
 <div class="consent" id="consent" role="region" aria-label="Cookie choices" hidden>
 <p>Can we use Google Analytics cookies to count visits, web game plays and App Store clicks? The site works the same either way.</p>
 <button id="consent-yes" type="button">Accept</button><button id="consent-no" type="button">Decline</button>
@@ -92,7 +95,7 @@ ${body}
   if (!noindex) pages.push([path, title, desc]);
 }
 const hero = (sc, crumb, h1, lead) => `<section class="page-hero">${scene(sc, '', true)}<div class="wrap"><p class="crumbs"><a href="/">Fires and Ladders</a> / ${crumb}</p><h1>${h1}</h1><p class="lead">${lead}</p></div></section>`;
-const last = (where, h = 'Race your family to the exit') => `<section class="last">${scene('firehouse')}<div class="wrap"><h2>${h}</h2><p class="lead">Free on iPhone and iPad. No Wi-Fi needed, nothing to buy.</p><div class="get">${cta(where)}<span class="qr"><img src="/images/app-store-qr.svg" alt="QR code that opens Fires and Ladders on the App Store" width="84" height="84" loading="lazy">Scan with your<br>phone or iPad</span></div></div><img class="engine" src="/images/pieces/fireEngine.webp" alt="" width="320" height="336" loading="lazy"></section>`;
+const last = (where, h = 'Race your family to the exit') => `<section class="last">${scene('firehouse')}<div class="wrap"><h2>${h}</h2><p class="lead">Free on iPhone and iPad, and in testing on Android. No Wi-Fi needed, nothing to buy.</p><div class="get">${stores(where, where === 'android' ? '/android' : '')}<span class="qr"><img src="/images/app-store-qr.svg" alt="QR code that opens Fires and Ladders on the App Store" width="84" height="84" loading="lazy">Scan with your<br>iPhone or iPad</span></div></div><img class="engine" src="/images/pieces/fireEngine.webp" alt="" width="320" height="336" loading="lazy"></section>`;
 
 /* ---------- Home ---------- */
 const homeFaq = ['Is Fires and Ladders free?', 'How many people can play?', 'Does it need Wi-Fi?', 'Is it like snakes and ladders?', 'What age is it for?', 'Are there ads?', 'Which iPhones and iPads does it work on?', 'Is Fires and Ladders on Android?'].map(q);
@@ -114,7 +117,7 @@ const cube = Object.entries(pips).map(([n, a]) => `<i class="f${n}">${a.map(p =>
 const webGame = full => `<div class="demo${full ? ' full' : ''}">
 <div class="frame"><svg id="board"${full ? ' data-full' : ''} viewBox="0 0 1000 ${full ? 1000 : 500}" role="img" aria-label="A board with squares ${full ? '1 to 100, six ladders, five fires and ten chance squares' : '51 to 100, three ladders, three fires and five chance squares'}"></svg>
 <div class="confetti" id="confetti" aria-hidden="true"></div><div class="pop" id="pop" aria-hidden="true" hidden></div>
-<div class="over" id="over" hidden><h3 id="over-t"></h3><p id="over-p"></p>${cta(full ? 'play_page' : 'web_game', 'Get the full game free')}<button class="share" id="dare" type="button">Challenge a friend</button></div></div>
+<div class="over" id="over" hidden><h3 id="over-t"></h3><p id="over-p"></p><p class="full">Get the full game free</p><div class="get">${stores(full ? 'play_page' : 'web_game')}</div><button class="share" id="dare" type="button">Challenge a friend</button></div></div>
 <div class="side">
 ${full ? `<fieldset class="pick"><legend>Who’s playing?</legend><div class="players"><label><input type="radio" name="players" value="1" checked><span>Me against Robo</span></label><label><input type="radio" name="players" value="2"><span>2 players</span></label></div></fieldset>
 ` : ''}<fieldset class="pick"><legend>Pick your piece</legend><div>${pick.map(([v, t], i) => `<label><input type="radio" name="piece" value="${v}"${i ? '' : ' checked'}><span><img src="/images/pieces/${v}.webp" alt="${t}" width="36" height="46"></span></label>`).join('')}</div></fieldset>
@@ -135,7 +138,7 @@ ${scene('downtown', '', true)}
 <div class="wrap"><div class="copy">
 <h1>Snakes and ladders just caught fire</h1>
 <p class="lead">Climb the ladders. Dodge the flames. Be first out of the burning building, in the free family board game for iPhone and iPad.</p>
-<div class="get">${cta('hero')}<span class="qr"><img src="/images/app-store-qr.svg" alt="QR code that opens Fires and Ladders on the App Store" width="84" height="84">On a computer?<br>Scan with your<br>phone or iPad</span></div>
+<div class="get">${stores('hero')}<span class="qr"><img src="/images/app-store-qr.svg" alt="QR code that opens Fires and Ladders on the App Store" width="84" height="84">On a computer?<br>Scan with your<br>iPhone or iPad</span></div>
 <p class="fine">2 to 6 players. Works offline. Free with ads, no in-app purchases.</p>
 <p><a class="quiet" href="#play">Or play a round right here</a></p>
 </div>
