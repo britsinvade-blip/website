@@ -16,6 +16,10 @@ Artwork and clips in `public/images` and `public/video` come from the iOS app (`
 
 App Store links carry a campaign name (`web_` plus where the button is), which shows installs by source in App Store Connect > Analytics > Acquisition > Campaigns. The QR code on the printables opens `/get`, a redirect in `firebase.json`, so its destination can change after sheets are printed.
 
+## Android testers
+
+`/android` (the sign-up form) and `/tester` (each tester's own page, opened from our emails) use `public/testers.js`. It calls the functions in the `FiresAndLadders` repo, `firebase/`, where the admin page and the emails are too. Deploy those first: without them the form can't work.
+
 ## Publishing
 
 Pushing to main does not publish this site. After pushing, run the "Deploy Fires and Ladders site" workflow from the Actions tab.
